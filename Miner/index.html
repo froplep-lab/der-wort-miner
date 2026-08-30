@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090d12">
+  <title>Der Wort-Miner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/main.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">⛏️</div>
+        <div>
+          <div class="brand-title">DER WORT-MINER</div>
+          <div class="brand-sub">Learn German • Mine • Become Legend</div>
+        </div>
+      </div>
+      <div class="wallet">
+        <span>🪙</span><b id="coins">0</b>
+      </div>
+    </header>
+
+    <main>
+      <section id="screen-home" class="screen active">
+        <div class="hero-card panel">
+          <div>
+            <span class="eyebrow">НАВЧАЛЬНИЙ ХАБ</span>
+            <h1>Обери слово.<br><em>Стань сильнішим.</em></h1>
+            <p>Кожне німецьке слово — твій герой у шахті.</p>
+          </div>
+          <div class="hero-miner">🍎</div>
+        </div>
+
+        <div class="section-head">
+          <div><span class="eyebrow">01</span><h2>Твій словник</h2></div>
+          <button class="icon-btn" id="speak-selected" title="Вимовити слово">🔊</button>
+        </div>
+        <div id="word-list" class="word-grid"></div>
+
+        <div id="selected-word" class="selected-word panel"></div>
+        <button id="go-roulette" class="primary-btn">⛏️ ВЗЯТИ СЛОВО В ШАХТУ</button>
+      </section>
+
+      <section id="screen-roulette" class="screen">
+        <div class="section-head">
+          <div><span class="eyebrow">02</span><h2>Рулетка бафів</h2></div>
+          <button class="text-btn" data-screen="home">← Назад</button>
+        </div>
+        <div class="roulette-panel panel">
+          <div class="roulette" id="roulette">
+            <div class="roulette-center">⛏️</div>
+          </div>
+          <div class="pointer">▼</div>
+          <div class="roulette-result" id="roulette-result">
+            <span>Крути рулетку</span>
+            <small>Один випадковий баф на цей забіг</small>
+          </div>
+          <button id="spin" class="primary-btn">🎰 КРУТИТИ</button>
+        </div>
+        <div class="buff-grid" id="buff-preview"></div>
+      </section>
+
+      <section id="screen-mine" class="screen">
+        <div class="mine-hud">
+          <div class="hud-stat"><span>❤️</span><div><small>HP</small><b id="hp">100/100</b></div></div>
+          <div class="depth"><small>ГЛИБИНА</small><b id="depth">0 m</b></div>
+          <div class="hud-stat"><span>🪙</span><div><small>ЗАБІГ</small><b id="run-coins">0</b></div></div>
+        </div>
+
+        <div class="mine-wrap panel">
+          <div class="mine-overlay">
+            <div class="combo" id="combo">COMBO x0</div>
+            <div class="mine-word" id="mine-word">der Apfel</div>
+            <div class="active-buff" id="active-buff">Баф: —</div>
+            <button id="pause" class="pause-btn">Ⅱ</button>
+          </div>
+          <canvas id="mine-canvas"></canvas>
+          <div class="mine-tip">КЛИКАЙ / ТИКАЙ, ЩОБ РУХАТИСЯ • РУЙНУЙ БЛОКИ • ЗБИРАЙ РУДУ</div>
+        </div>
+
+        <div class="mine-actions">
+          <button id="boost" class="action-btn">⚡ РИВОК <small>-5 HP</small></button>
+          <button id="finish-run" class="danger-btn">🏁 ЗАВЕРШИТИ</button>
+        </div>
+      </section>
+
+      <section id="screen-shop" class="screen">
+        <div class="section-head">
+          <div><span class="eyebrow">03</span><h2>Магазин</h2></div>
+        </div>
+        <div class="shop-balance panel">🪙 <b id="shop-coins">0</b> монет</div>
+        <div id="shop-list" class="shop-list"></div>
+        <div class="section-head progress-head"><div><span class="eyebrow">04</span><h2>Прогрес</h2></div></div>
+        <div id="progress-list" class="progress-list"></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-screen="home"><span>📖</span><small>Слова</small></button>
+      <button class="nav-btn" data-screen="roulette"><span>🎰</span><small>Баф</small></button>
+      <button class="nav-btn" data-screen="mine"><span>⛏️</span><small>Шахта</small></button>
+      <button class="nav-btn" data-screen="shop"><span>🛒</span><small>Магазин</small></button>
+    </nav>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <div id="modal" class="modal hidden">
+    <div class="modal-card panel">
+      <div id="modal-icon">🏆</div>
+      <h2 id="modal-title">Забіг завершено</h2>
+      <div id="modal-body"></div>
+      <button id="modal-close" class="primary-btn">ПРОДОВЖИТИ</button>
+    </div>
+  </div>
+
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
